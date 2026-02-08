@@ -95,3 +95,65 @@ kb-finance-test/
 ├── docker-compose.yml
 ├── Makefile
 └── README.md
+
+## Database
+``` text
++-------------------+         +---------------------+         +----------------------+
+|      users        |         |     customers       |         |   customer_limits    |
++-------------------+         +---------------------+         +----------------------+
+| id (PK)           |<---+   | id (PK)             |<---+   | id (PK)              |
+| username          |    |   | nik                 |    |   | customer_id (FK)     |
+| email             |    |   | full_name           |    |   | tenor                |
+| password_hash     |    |   | legal_name          |    |   | limit_amount         |
+| role              |    |   | birth_place         |    |   | used_amount          |
+| is_active         |    |   | birth_date          |    |   | remaining_amount     |
+| last_login        |    |   | salary              |    |   | created_at           |
+| created_at        |    |   | ktp_photo_url       |    |   | updated_at           |
+| updated_at        |    |   | selfie_photo_url    |    +---|                      |
++-------------------+    |   | is_active           |        +----------------------+
+                         |   | created_at          |
+                         |   | updated_at          |
+                         |   +---------------------+
+                         |
+                         |   +----------------------+
+                         |   |     transactions     |
+                         |   +----------------------+
+                         +---| id (PK)              |
+                         |   | contract_number      |
+                         +---| customer_id (FK)     |
+                         |   | tenor                |
+                         +---| otr                  |
+                         |   | admin_fee            |
+                         |   | installment_amount   |
+                         |   | interest_amount      |
+                         |   | asset_name           |
+                         |   | transaction_type     |
+                         |   | status               |
+                         |   | created_by (FK)      |
+                         |   | approved_by (FK)     |
+                         |   | created_at           |
+                         |   | updated_at           |
+                         |   +----------------------+
+                         |
+                         |   +----------------------+
+                         |   |     audit_logs       |
+                         +---| id (PK)              |
+                         |   | user_id (FK)         |
+                         |   | action               |
+                         |   | table_name           |
+                         |   | record_id            |
+                         |   | old_values           |
+                         |   | new_values           |
+                         |   | ip_address           |
+                         |   | user_agent           |
+                         |   | created_at           |
+                         |   +----------------------+
+                         |
+                         |   +----------------------+
+                         |   |     rate_limits      |
+                         +---| id (PK)              |
+                             | ip_address           |
+                             | endpoint             |
+                             | request_count        |
+                             | last_request         |
+                             +----------------------+
